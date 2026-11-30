@@ -461,4 +461,33 @@ class TextString {
       'Congratulation! your profile has successfully updated in the system.';
   static const String backToProfileButton = 'Back to Profile';
 
+  /// Verification Screen
+  static const String verificationTitle = 'Verification';
+  static const String verificationSubtitle =
+      'Track your document verification status.';
+  static const String submittedDocumentsTitle = 'Submitted Documents';
+  static const String profilePhotoTitle = 'Profile Photo';
+  static const String profilePhotoSubtitle = 'Profile image';
+  static const String identityDocumentTitle = 'Identity Document';
+  static const String identityDocumentSubtitle =
+      'Passport / Australian Driver Licence';
+  static const String workRightsTitle = 'Work Rights';
+  static const String workRightsSubtitle = 'Citizenship / PR / Visa status';
+  static const String visaEvidenceTitle = 'Visa Evidence';
+  static const String visaEvidenceRejectedSubtitle =
+      'Reason: Document image is unclear.';
+  static const String visaEvidencePendingSubtitle = 'Submitted for review';
+  static const String approvedBadge = 'Approved';
+  static const String rejectedBadge = 'Rejected';
+  static const String pendingBadge = 'Pending';
+  static const String resubmitVisaEvidenceButton = 'Resubmit Visa Evidence';
+  static const String visaResubmittedMessage =
+      'Visa Evidence resubmitted for verification.';
+  static const String verificationIncompleteTitle = 'Verification Incomplete';
+  static const String verificationIncompleteSubtitle =
+      'Your account will be activated once all required documents are approved.';
+  static const String verificationCompleteTitle = 'Verification Complete';
+  static const String verificationCompleteSubtitle =
+      'Your account is verified and ready for bookings.';
+
 }

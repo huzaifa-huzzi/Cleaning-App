@@ -30,6 +30,7 @@ import 'package:cleaning_app/Onboarding/OnboardingScreen.dart';
 import 'package:cleaning_app/Profile/ProfileMainScreen.dart';
 import 'package:cleaning_app/Profile/ProfileUpdateScreen.dart';
 import 'package:cleaning_app/Profile/ProfileVerifyNumber.dart';
+import 'package:cleaning_app/VerificationScreen/VerificationScreen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 
@@ -66,6 +67,7 @@ class Routes {
   static const String profileScreen = '/profileScreen';
   static const String profileUpdateScreen = '/profileUpdateScreen';
   static const String profileVerifyScreen = '/profileVerifyScreen';
+  static const String verifyScreen = '/VerifyScreen';
 
   static final GoRouter router = GoRouter(
     initialLocation: onboarding,
@@ -131,6 +133,11 @@ class Routes {
       GoRoute(
         path: signupLastScreen,
         builder: (context, state) => const SignupLastScreen(),
+      ),
+      /// Verification
+      GoRoute(
+        path: verifyScreen,
+        builder: (context, state) =>  VerificationScreen(),
       ),
 
       ShellRoute(

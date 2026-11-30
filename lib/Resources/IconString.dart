@@ -39,6 +39,9 @@ class IconString {
   static const String  cashIcon = 'Assets/icons/CashIcon.svg';
   static const String  onlinePayment = 'Assets/icons/OnlinePaymentIcon.svg';
   static const String  debitCardIcon = 'Assets/icons/debitCardIcon.svg';
+  static const String  identityIcon = 'Assets/icons/IdentityIcon.svg';
+  static const String  workShield = 'Assets/icons/WorkShield.svg';
+  static const String  visaEvidence = 'Assets/icons/VisaEvidence.svg';
 
 
 

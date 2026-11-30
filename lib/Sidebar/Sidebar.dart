@@ -152,6 +152,7 @@ class _SidebarState extends State<Sidebar> {
                 title: TextString.menuVerification,
                 onTap: () {
                   Navigator.pop(context);
+                  context.go(Routes.verifyScreen);
                 },
               ),
               _buildSidebarItem(
