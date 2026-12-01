@@ -30,6 +30,7 @@ import 'package:cleaning_app/Onboarding/OnboardingScreen.dart';
 import 'package:cleaning_app/Profile/ProfileMainScreen.dart';
 import 'package:cleaning_app/Profile/ProfileUpdateScreen.dart';
 import 'package:cleaning_app/Profile/ProfileVerifyNumber.dart';
+import 'package:cleaning_app/VerificationScreen/VerificationResubmitDocument.dart';
 import 'package:cleaning_app/VerificationScreen/VerificationScreen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
@@ -68,6 +69,7 @@ class Routes {
   static const String profileUpdateScreen = '/profileUpdateScreen';
   static const String profileVerifyScreen = '/profileVerifyScreen';
   static const String verifyScreen = '/VerifyScreen';
+  static const String verifyResubmitDocument = '/verifyResubmitDocument';
 
   static final GoRouter router = GoRouter(
     initialLocation: onboarding,
@@ -134,21 +136,19 @@ class Routes {
         path: signupLastScreen,
         builder: (context, state) => const SignupLastScreen(),
       ),
-      /// Verification
-      GoRoute(
-        path: verifyScreen,
-        builder: (context, state) =>  VerificationScreen(),
-      ),
+
 
       ShellRoute(
         builder: (context, state, child) {
           return DashboardMainScreen(child: child);
         },
         routes: [
+           // Dashboard
           GoRoute(
             path: dashboardScreen,
             builder: (context, state) => const HomeScreen(),
           ),
+          // Home Screen
           GoRoute(
             path: homeScreen,
             builder: (context, state) => const HomeScreen(),
@@ -165,6 +165,7 @@ class Routes {
             path: homeChatScreen,
             builder: (context, state) => const HomeChatScreen(),
           ),
+          // Booking
           GoRoute(
             path: bookingScreen,
             builder: (context, state) => const BookingScreen(),
@@ -181,6 +182,7 @@ class Routes {
             path: bookingPaymentConfirmation,
             builder: (context, state) =>  BookingPaymentConfirmation(),
           ),
+          // Earning
           GoRoute(
             path: earningScreen,
             builder: (context, state) =>  EarningScreen(),
@@ -201,6 +203,7 @@ class Routes {
             path: earningViewAll,
             builder: (context, state) =>  EarningViewAll(),
           ),
+          // Profile
           GoRoute(
             path: profileScreen,
             builder: (context, state) =>  ProfileMainScreen(),
@@ -212,6 +215,15 @@ class Routes {
           GoRoute(
             path: profileVerifyScreen,
             builder: (context, state) =>  ProfileVerifyNumber(),
+          ),
+          // Verification
+          GoRoute(
+            path: verifyScreen,
+            builder: (context, state) =>  VerificationScreen(),
+          ),
+          GoRoute(
+            path: verifyResubmitDocument,
+            builder: (context, state) =>  VerificationResubmitDocument(),
           ),
         ],
       ),

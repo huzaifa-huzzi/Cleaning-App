@@ -42,6 +42,7 @@ class IconString {
   static const String  identityIcon = 'Assets/icons/IdentityIcon.svg';
   static const String  workShield = 'Assets/icons/WorkShield.svg';
   static const String  visaEvidence = 'Assets/icons/VisaEvidence.svg';
+  static const String  uploadReplacmentIcon = 'Assets/icons/uploadReplacment.svg';
 
 
 

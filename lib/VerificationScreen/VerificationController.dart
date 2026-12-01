@@ -1,8 +1,11 @@
-
 import 'package:cleaning_app/Resources/IconString.dart';
+import 'package:cleaning_app/Resources/Routes.dart';
 import 'package:cleaning_app/Resources/TextString.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
+
 
 enum VerificationStatus { approved, rejected, pending }
 
@@ -42,6 +45,9 @@ class VerificationController extends GetxController {
   final RxBool isResubmitting = false.obs;
   final RxBool hasUnreadNotifications = true.obs;
 
+  final RxString resubmitFilePath = ''.obs;
+  final RxString resubmitFileName = ''.obs;
+
   final RxList<DocumentVerificationItem> documents =
       <DocumentVerificationItem>[].obs;
 
@@ -60,21 +66,21 @@ class VerificationController extends GetxController {
         svgIcon: IconString.profileIcon,
         status: VerificationStatus.approved,
       ),
-       DocumentVerificationItem(
+      DocumentVerificationItem(
         id: 'identity_document',
         title: TextString.identityDocumentTitle,
         subtitle: TextString.identityDocumentSubtitle,
         svgIcon: IconString.identityIcon,
         status: VerificationStatus.approved,
       ),
-       DocumentVerificationItem(
+      DocumentVerificationItem(
         id: 'work_rights',
         title: TextString.workRightsTitle,
         subtitle: TextString.workRightsSubtitle,
         svgIcon: IconString.workShield,
         status: VerificationStatus.approved,
       ),
-       DocumentVerificationItem(
+      DocumentVerificationItem(
         id: 'visa_evidence',
         title: TextString.visaEvidenceTitle,
         subtitle: TextString.visaEvidenceRejectedSubtitle,
@@ -91,8 +97,48 @@ class VerificationController extends GetxController {
       documents.isNotEmpty &&
           documents.every((doc) => doc.status == VerificationStatus.approved);
 
-  Future<void> resubmitVisaEvidence(BuildContext context) async {
+  Future<void> pickResubmitDocument({
+    ImageSource source = ImageSource.gallery,
+  }) async {
+    try {
+      final ImagePicker picker = ImagePicker();
+      final XFile? pickedFile = await picker.pickImage(
+        source: source,
+        imageQuality: 85,
+      );
+
+      if (pickedFile != null) {
+        resubmitFilePath.value = pickedFile.path;
+        resubmitFileName.value = pickedFile.name;
+      }
+    } catch (e) {
+      Get.snackbar('Error', 'Failed to pick file: $e');
+    }
+  }
+
+  void clearResubmitDocument() {
+    resubmitFilePath.value = '';
+    resubmitFileName.value = '';
+  }
+
+  void resubmitVisaEvidence(BuildContext context) {
+    clearResubmitDocument();
+    context.push(Routes.verifyResubmitDocument);
+  }
+
+  Future<void> submitForReview(BuildContext context) async {
     if (isResubmitting.value) return;
+
+    if (resubmitFilePath.value.isEmpty) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(TextString.selectFileFirstMessage),
+          ),
+        );
+      }
+      return;
+    }
 
     isResubmitting.value = true;
     try {
@@ -108,12 +154,17 @@ class VerificationController extends GetxController {
         documents.refresh();
       }
 
+      clearResubmitDocument();
+
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          const SnackBar(
             content: Text(TextString.visaResubmittedMessage),
           ),
         );
+        if (Navigator.canPop(context)) {
+          Navigator.pop(context);
+        }
       }
     } finally {
       isResubmitting.value = false;

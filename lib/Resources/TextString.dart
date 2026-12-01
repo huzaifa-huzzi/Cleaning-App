@@ -489,5 +489,16 @@ class TextString {
   static const String verificationCompleteTitle = 'Verification Complete';
   static const String verificationCompleteSubtitle =
       'Your account is verified and ready for bookings.';
+  static const String resubmitDocumentTitle = 'Resubmit Document';
+  static const String resubmitDocumentSubtitle =
+      'Manage your details and verification.';
+  static const String uploadReplacementTitle = 'Upload Replacement';
+  static const String uploadYourFileHere = 'Upload Your File Here';
+  static const String fileFormatHintPrefix = 'XLSX, CSV ';
+  static const String fileSizeLimitHint = '(Size must under 100 MB)';
+  static const String submitForReviewButton = 'Submit for Review';
+  static const String selectFileFirstMessage =
+      'Please select a file before submitting.';
+  static const String changeFileButton = 'Change File';
 
 }

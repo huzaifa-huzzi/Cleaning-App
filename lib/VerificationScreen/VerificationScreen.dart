@@ -279,10 +279,14 @@ class _VerificationScreenState extends State<VerificationScreen> {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: 2),
-          child: Icon(
-            item.svgIcon as IconData?,
-            size: isTablet ? 22 : 18,
-            color: AppColors.primaryColor,
+          child: SvgPicture.asset(
+            item.svgIcon,
+            width: isTablet ? 22 : 18,
+            height: isTablet ? 22 : 18,
+            colorFilter: const ColorFilter.mode(
+              AppColors.primaryColor,
+              BlendMode.srcIn,
+            ),
           ),
         ),
         const SizedBox(width: 12),

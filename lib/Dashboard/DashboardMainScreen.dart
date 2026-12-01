@@ -25,7 +25,7 @@ class _DashboardMainScreenState extends State<DashboardMainScreen> {
     final String location = GoRouterState.of(context).uri.path;
     if (location.contains(Routes.homeScreen) || location.contains(Routes.dashboardScreen)) {
       return 0;
-    } else if (location == Routes.bookingScreen) {
+    } else if (location == Routes.bookingScreen || location.toLowerCase().contains('/booking')) {
       return 1;
     } else if (location == Routes.earningScreen ||
         location == Routes.earningUnpaidCommission ||
@@ -34,6 +34,10 @@ class _DashboardMainScreenState extends State<DashboardMainScreen> {
       return 2;
     } else if (location == Routes.profileScreen || location.toLowerCase().contains('/profile')) {
       return 3;
+    } else if (location == Routes.verifyScreen ||
+        location == Routes.verifyResubmitDocument ||
+        location.toLowerCase().contains('verify')) {
+      return -1;
     }
     return 0;
   }
