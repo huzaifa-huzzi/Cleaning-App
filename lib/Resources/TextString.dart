@@ -500,5 +500,24 @@ class TextString {
   static const String selectFileFirstMessage =
       'Please select a file before submitting.';
   static const String changeFileButton = 'Change File';
+  // Tutorial Screen
+  static const String tutorialGuidelinesTitle = 'Tutorial & Guidelines';
+  static const String tutorialGuidelinesSubtitle =
+      'Understand rules, jobs and payments.';
+  static const String learnHowToWorkTitle = 'Learn how to work with us';
+  static const String tutorialCompletedTitle = 'Tutorial completed';
+  static const String tutorialCompletedSubtitle = 'Completed during signup';
+  static const String watchTutorialAgainTitle = 'Watch tutorial again';
+  static const String watchTutorialAgainSubtitle =
+      'Revisit the video and guidelines';
+  static const String clickHereToWatchAgainButton =
+      'Click here to watch tutorial again';
+  static const String watchTutorialTitle = 'Watch Tutorial';
+  static const String watchTutorialSubtitle =
+      'Understand rules, jobs and payments.';
+  static const String topicsToReviewTitle = 'Topics to Review';
+  static const String tutorialCompletedSuccess =
+      'Tutorial completed successfully.';
+  static const String topicCleaningStandardsSafety = 'Cleaning Standards & Safety';
 
 }

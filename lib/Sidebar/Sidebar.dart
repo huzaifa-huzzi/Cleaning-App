@@ -161,6 +161,7 @@ class _SidebarState extends State<Sidebar> {
                 title: TextString.menuTutorial,
                 onTap: () {
                   Navigator.pop(context);
+                  context.go(Routes.tutorialScreen);
                 },
               ),
               _buildSidebarItem(

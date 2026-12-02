@@ -30,6 +30,8 @@ import 'package:cleaning_app/Onboarding/OnboardingScreen.dart';
 import 'package:cleaning_app/Profile/ProfileMainScreen.dart';
 import 'package:cleaning_app/Profile/ProfileUpdateScreen.dart';
 import 'package:cleaning_app/Profile/ProfileVerifyNumber.dart';
+import 'package:cleaning_app/Tutorial/TutorialScreen.dart';
+import 'package:cleaning_app/Tutorial/TutorialWatch.dart';
 import 'package:cleaning_app/VerificationScreen/VerificationResubmitDocument.dart';
 import 'package:cleaning_app/VerificationScreen/VerificationScreen.dart';
 import 'package:go_router/go_router.dart';
@@ -70,6 +72,8 @@ class Routes {
   static const String profileVerifyScreen = '/profileVerifyScreen';
   static const String verifyScreen = '/VerifyScreen';
   static const String verifyResubmitDocument = '/verifyResubmitDocument';
+  static const String tutorialScreen = '/TutorialScreen';
+  static const String tutorialWatch = '/TutorialWatch';
 
   static final GoRouter router = GoRouter(
     initialLocation: onboarding,
@@ -224,6 +228,15 @@ class Routes {
           GoRoute(
             path: verifyResubmitDocument,
             builder: (context, state) =>  VerificationResubmitDocument(),
+          ),
+          // Tutorial Screen
+          GoRoute(
+            path: tutorialScreen,
+            builder: (context, state) =>  TutorialScreen(),
+          ),
+          GoRoute(
+            path: tutorialWatch,
+            builder: (context, state) =>  TutorialWatch(),
           ),
         ],
       ),

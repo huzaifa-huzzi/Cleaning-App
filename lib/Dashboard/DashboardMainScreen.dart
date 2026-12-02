@@ -23,23 +23,27 @@ class _DashboardMainScreenState extends State<DashboardMainScreen> {
 
   int _calculateSelectedIndex(BuildContext context) {
     final String location = GoRouterState.of(context).uri.path;
-    if (location.contains(Routes.homeScreen) || location.contains(Routes.dashboardScreen)) {
+    if (location == Routes.homeScreen || location == Routes.dashboardScreen) {
       return 0;
-    } else if (location == Routes.bookingScreen || location.toLowerCase().contains('/booking')) {
+    } else if (location == Routes.bookingScreen ||
+        location.toLowerCase().contains('/booking')) {
       return 1;
     } else if (location == Routes.earningScreen ||
         location == Routes.earningUnpaidCommission ||
         location == Routes.earningSelectPayment ||
         location.toLowerCase().contains('/earning')) {
       return 2;
-    } else if (location == Routes.profileScreen || location.toLowerCase().contains('/profile')) {
+    } else if (location == Routes.profileScreen ||
+        location.toLowerCase().contains('/profile')) {
       return 3;
     } else if (location == Routes.verifyScreen ||
         location == Routes.verifyResubmitDocument ||
-        location.toLowerCase().contains('verify')) {
+        location == Routes.tutorialScreen ||
+        location.toLowerCase().contains('verify') ||
+        location.toLowerCase().contains('tutorial')) {
       return -1;
     }
-    return 0;
+    return -1;
   }
 
   @override
