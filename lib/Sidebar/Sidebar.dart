@@ -170,6 +170,7 @@ class _SidebarState extends State<Sidebar> {
                 title: TextString.menuSettings,
                 onTap: () {
                   Navigator.pop(context);
+                  context.go(Routes.setting);
                 },
               ),
               _buildSidebarItem(

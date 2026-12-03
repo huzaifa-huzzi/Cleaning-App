@@ -519,5 +519,60 @@ class TextString {
   static const String tutorialCompletedSuccess =
       'Tutorial completed successfully.';
   static const String topicCleaningStandardsSafety = 'Cleaning Standards & Safety';
+  static const String settingsTitle = 'Settings';
+  static const String settingsSubtitle = 'Manage app and security settings.';
+  static const String preferencesCategory = 'Preferences';
+  static const String notificationsSettingTitle = 'Notifications';
+  static const String notificationsSettingSubtitle =
+      'Manage your alerts and updates';
+  static const String languageSettingTitle = 'Language';
+  static const String languageSettingSubtitle =
+      'Choose your preferred language';
+  static const String selectedLanguageEnglish = 'English';
+  static const String securityCategory = 'Security';
+  static const String changePasswordSettingTitle = 'Change Password';
+  static const String changePasswordSettingSubtitle =
+      'Update your login password';
+  static const String privacySecuritySettingTitle = 'Privacy & Security';
+  static const String privacySecuritySettingSubtitle =
+      'Manage your privacy and data';
+  static const String legalCategory = 'Legal';
+  static const String termsConditionsSettingTitle = 'Terms & Conditions';
+  static const String termsConditionsSettingSubtitle =
+      'Review platform terms';
+  static const String deleteAccountSettingTitle = 'Delete Account';
+  static const String deleteAccountSettingSubtitle =
+      'Request account deletion';
+  static const String chooseLanguageTitle = 'Choose Language';
+  static const String deleteAccountDialogTitle = 'Delete Account';
+  static const String deleteAccountDialogMessage =
+      'Are you sure you want to request account deletion?';
+  static const String cancelButton = 'Cancel';
+  static const String confirmButton = 'Confirm';
+  static const String notificationPreferencesTitle = 'Notification Preferences';
+  static const String notificationPreferencesSubtitle =
+      'Choose your notification preferences.';
+
+  // Job Notifications
+  static const String jobNotificationsCategory = 'Job Notifications';
+  static const String newJobRequestsTitle = 'New Job Requests';
+  static const String newJobRequestsSubtitle =
+      'Get notified about available jobs.';
+  static const String bookingUpdatesTitle = 'Booking Updates';
+  static const String bookingUpdatesSubtitle =
+      'Receive booking status changes.';
+  static const String bookingRemindersTitle = 'Booking Reminders';
+  static const String bookingRemindersSubtitle =
+      'Get reminders before scheduled jobs.';
+  static const String accountPaymentsCategory = 'Account & Payments';
+  static const String paymentUpdatesTitle = 'Payment Updates';
+  static const String paymentUpdatesSubtitle =
+      'Receive payment and commission alerts.';
+  static const String verificationUpdatesTitle = 'Verification Updates';
+  static const String verificationUpdatesSubtitle =
+      'Know when documents are reviewed.';
+  static const String announcementsTitle = 'Announcements';
+  static const String announcementsSubtitle =
+      'Receive important platform updates.';
 
 }

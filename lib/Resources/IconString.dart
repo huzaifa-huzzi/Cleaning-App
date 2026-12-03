@@ -43,6 +43,13 @@ class IconString {
   static const String  workShield = 'Assets/icons/WorkShield.svg';
   static const String  visaEvidence = 'Assets/icons/VisaEvidence.svg';
   static const String  uploadReplacmentIcon = 'Assets/icons/uploadReplacment.svg';
+  static const String  changePasswordIcon = 'Assets/icons/changePasswordIcon.svg';
+  static const String  deleteAccountIcon = 'Assets/icons/DeleteAccountIcon.svg';
+  static const String  languageIcon = 'Assets/icons/LanguageIcon.svg';
+  static const String  settingNotification = 'Assets/icons/SettingNotification.svg';
+  static const String  settingPrivacy = 'Assets/icons/settingPrivacy.svg';
+  static const String  settingTerms = 'Assets/icons/settingTerms.svg';
+  static const String  arrowRightIcon = 'Assets/icons/arrowRightIcon.svg';
 
 
 

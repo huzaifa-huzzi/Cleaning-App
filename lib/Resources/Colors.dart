@@ -20,4 +20,5 @@ class AppColors {
   static const Color chatOppositeColor= Color( 0xFFE3EDFF);
   static const Color completeBAckground= Color( 0xFFE3F2EB);
   static const Color bookedBackground= Color( 0xFFEAF1FF);
+  static const Color inactiveThumbColor= Color( 0xffEAECF0);
 }
