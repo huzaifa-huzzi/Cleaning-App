@@ -6,19 +6,95 @@ import 'package:cleaning_app/Resources/TextString.dart';
 import 'package:get/get.dart';
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+
+class LanguageItem {
+  final String name;
+  final String countryCode;
+
+  const LanguageItem({
+    required this.name,
+    required this.countryCode,
+  });
+}
 
 class SettingController extends GetxController {
   final RxBool hasUnreadNotifications = true.obs;
   final RxString selectedLanguage = TextString.selectedLanguageEnglish.obs;
 
-  final List<String> availableLanguages = const [
-    'English',
-    'Urdu',
-    'Arabic',
+  // Language Screen reactive states
+  final RxString selectedLanguageName = 'English'.obs;
+  final RxString selectedLanguageCountryCode = 'GB'.obs;
+  final RxString languageSearchQuery = ''.obs;
+  final TextEditingController languageSearchController = TextEditingController();
+
+  final List<LanguageItem> allLanguages = const [
+    LanguageItem(name: 'English', countryCode: 'GB'),
+    LanguageItem(name: 'Arabic', countryCode: 'AE'),
+    LanguageItem(name: 'Spanish', countryCode: 'ES'),
+    LanguageItem(name: 'French', countryCode: 'FR'),
+    LanguageItem(name: 'German', countryCode: 'DE'),
+    LanguageItem(name: 'Urdu', countryCode: 'PK'),
+    LanguageItem(name: 'Hindi', countryCode: 'IN'),
+    LanguageItem(name: 'Chinese', countryCode: 'CN'),
+    LanguageItem(name: 'Japanese', countryCode: 'JP'),
+    LanguageItem(name: 'Korean', countryCode: 'KR'),
+    LanguageItem(name: 'Portuguese', countryCode: 'PT'),
+    LanguageItem(name: 'Russian', countryCode: 'RU'),
+    LanguageItem(name: 'Italian', countryCode: 'IT'),
+    LanguageItem(name: 'Turkish', countryCode: 'TR'),
+    LanguageItem(name: 'Dutch', countryCode: 'NL'),
+    LanguageItem(name: 'Indonesian', countryCode: 'ID'),
+    LanguageItem(name: 'Malay', countryCode: 'MY'),
+    LanguageItem(name: 'Bengali', countryCode: 'BD'),
+    LanguageItem(name: 'Persian', countryCode: 'IR'),
+    LanguageItem(name: 'Thai', countryCode: 'TH'),
+    LanguageItem(name: 'Vietnamese', countryCode: 'VN'),
+    LanguageItem(name: 'Polish', countryCode: 'PL'),
+    LanguageItem(name: 'Swedish', countryCode: 'SE'),
+    LanguageItem(name: 'Norwegian', countryCode: 'NO'),
+    LanguageItem(name: 'Danish', countryCode: 'DK'),
+    LanguageItem(name: 'Finnish', countryCode: 'FI'),
+    LanguageItem(name: 'Greek', countryCode: 'GR'),
+    LanguageItem(name: 'Romanian', countryCode: 'RO'),
+    LanguageItem(name: 'Ukrainian', countryCode: 'UA'),
+    LanguageItem(name: 'Swahili', countryCode: 'KE'),
   ];
 
+  List<LanguageItem> get filteredLanguages {
+    final String query = languageSearchQuery.value.trim().toLowerCase();
+    if (query.isEmpty) return allLanguages;
+    return allLanguages
+        .where(
+          (item) =>
+      item.name.toLowerCase().contains(query) ||
+          item.countryCode.toLowerCase().contains(query),
+    )
+        .toList();
+  }
+
+  String getFlagEmoji(String countryCode) {
+    return countryCode.toUpperCase().replaceAllMapped(
+      RegExp(r'[A-Z]'),
+          (match) =>
+          String.fromCharCode(match.group(0)!.codeUnitAt(0) + 127397),
+    );
+  }
+
+  void selectLanguage(LanguageItem item) {
+    selectedLanguageName.value = item.name;
+    selectedLanguageCountryCode.value = item.countryCode;
+    selectedLanguage.value = item.name;
+  }
+
+  void onLanguageSearchChanged(String value) {
+    languageSearchQuery.value = value;
+  }
+
+  void clearLanguageSearch() {
+    languageSearchController.clear();
+    languageSearchQuery.value = '';
+  }
   void onNotificationTap() {
     hasUnreadNotifications.value = false;
   }
@@ -67,70 +143,98 @@ class SettingController extends GetxController {
   }
 
   void onLanguageTap(BuildContext context, bool isTablet) {
-    final textTheme = Theme.of(context).textTheme;
+    context.go(Routes.settingLanguages);
+  }
 
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: AppColors.containerBackground,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (BuildContext sheetContext) {
-        return SafeArea(
-          child: Padding(
-            padding: EdgeInsets.all(isTablet ? 24 : 18),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  TextString.chooseLanguageTitle,
-                  style: textTheme.headlineLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    fontSize: isTablet ? 20 : 16,
-                    color: AppColors.blackColor,
-                  ),
-                ),
-                const SizedBox(height: 12),
-                ...availableLanguages.map((lang) {
-                  return Obx(() {
-                    final bool isSelected = selectedLanguage.value == lang;
-                    return ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        lang,
-                        style: textTheme.bodyMedium?.copyWith(
-                          fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
-                          color: isSelected
-                              ? AppColors.primaryColor
-                              : AppColors.blackColor,
-                        ),
-                      ),
-                      trailing: isSelected
-                          ? const Icon(
-                        Icons.check_circle,
-                        color: AppColors.primaryColor,
-                      )
-                          : null,
-                      onTap: () {
-                        selectedLanguage.value = lang;
-                        Navigator.pop(sheetContext);
-                      },
-                    );
-                  });
-                }),
-              ],
-            ),
-          ),
-        );
-      },
-    );
+  // Change Password controllers & reactive states
+  final TextEditingController currentPasswordController = TextEditingController();
+  final TextEditingController newPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
+
+  final RxBool obscureCurrentPassword = true.obs;
+  final RxBool obscureNewPassword = true.obs;
+  final RxBool obscureConfirmPassword = true.obs;
+  final RxBool isUpdatingPassword = false.obs;
+
+  void toggleCurrentPasswordVisibility() {
+    obscureCurrentPassword.value = !obscureCurrentPassword.value;
+  }
+
+  void toggleNewPasswordVisibility() {
+    obscureNewPassword.value = !obscureNewPassword.value;
+  }
+
+  void toggleConfirmPasswordVisibility() {
+    obscureConfirmPassword.value = !obscureConfirmPassword.value;
+  }
+
+  String? validateCurrentPassword(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return TextString.currentPasswordRequiredError;
+    }
+    return null;
+  }
+
+  String? validateNewPassword(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return TextString.newPasswordRequiredError;
+    }
+    if (value.trim().length < 6) {
+      return TextString.newPasswordLengthError;
+    }
+    return null;
+  }
+
+  String? validateConfirmNewPassword(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return TextString.confirmPasswordRequiredError;
+    }
+    if (value.trim() != newPasswordController.text.trim()) {
+      return TextString.passwordMismatchError;
+    }
+    return null;
   }
 
   void onChangePasswordTap(BuildContext context) {
-    context.push(Routes.createPassword);
+    context.push(Routes.settingChangePassword);
   }
+
+  Future<void> updatePassword(
+      BuildContext context,
+      GlobalKey<FormState> formKey,
+      ) async {
+    if (isUpdatingPassword.value) return;
+    if (!(formKey.currentState?.validate() ?? false)) return;
+
+    isUpdatingPassword.value = true;
+    try {
+      await Future.delayed(const Duration(milliseconds: 400));
+
+      currentPasswordController.clear();
+      newPasswordController.clear();
+      confirmPasswordController.clear();
+
+      obscureCurrentPassword.value = true;
+      obscureNewPassword.value = true;
+      obscureConfirmPassword.value = true;
+
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(TextString.passwordUpdatedSuccess),
+          ),
+        );
+        if (context.canPop()) {
+          context.pop();
+        } else if (Navigator.canPop(context)) {
+          Navigator.pop(context);
+        }
+      }
+    } finally {
+      isUpdatingPassword.value = false;
+    }
+  }
+
 
   void onPrivacySecurityTap(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(

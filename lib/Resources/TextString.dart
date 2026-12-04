@@ -574,5 +574,32 @@ class TextString {
   static const String announcementsTitle = 'Announcements';
   static const String announcementsSubtitle =
       'Receive important platform updates.';
+  static const String languageScreenTitle = 'Language';
+  static const String languageScreenSubtitle = 'Choose your preferred language';
+  static const String youSelectedTitle = 'You Selected';
+  static const String allLanguagesTitle = 'All languages';
+  static const String languageSearchHint = 'Search';
+  static const String noLanguageFoundText = 'No language found';
+  static const String changePasswordScreenTitle = 'Change Password';
+  static const String changePasswordScreenSubtitle =
+      'Update your login password';
+  static const String changePasswordSectionHeading =
+      'Change your password here';
+  static const String currentPasswordLabel = 'Current Password';
+  static const String currentPasswordHint = 'Enter current password';
+  static const String confirmNewPasswordLabel = 'Confirm New Password';
+  static const String confirmNewPasswordHint = 'Re-enter new password';
+  static const String updatePasswordButton = 'Update Password';
+  static const String passwordUpdatedSuccess = 'Password updated successfully.';
+  static const String currentPasswordRequiredError =
+      'Please enter your current password.';
+  static const String newPasswordRequiredError =
+      'Please enter a new password.';
+  static const String newPasswordLengthError =
+      'Password must be at least 6 characters.';
+  static const String confirmPasswordRequiredError =
+      'Please re-enter your new password.';
+  static const String passwordMismatchError =
+      'New password and confirm password do not match.';
 
 }

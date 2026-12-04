@@ -31,6 +31,8 @@ import 'package:cleaning_app/Profile/ProfileMainScreen.dart';
 import 'package:cleaning_app/Profile/ProfileUpdateScreen.dart';
 import 'package:cleaning_app/Profile/ProfileVerifyNumber.dart';
 import 'package:cleaning_app/Setting/Setting.dart';
+import 'package:cleaning_app/Setting/SettingChnagePassword.dart';
+import 'package:cleaning_app/Setting/SettingLanguages.dart';
 import 'package:cleaning_app/Setting/SettingNotificationScreen.dart';
 import 'package:cleaning_app/Tutorial/TutorialScreen.dart';
 import 'package:cleaning_app/Tutorial/TutorialWatch.dart';
@@ -78,6 +80,9 @@ class Routes {
   static const String tutorialWatch = '/TutorialWatch';
   static const String setting = '/Setting';
   static const String settingNotification = '/SettingNotification';
+  static const String settingLanguages = '/settingLanguages';
+  static const String settingChangePassword = '/settingChangePassword';
+
 
   static final GoRouter router = GoRouter(
     initialLocation: onboarding,
@@ -250,6 +255,14 @@ class Routes {
           GoRoute(
             path: settingNotification,
             builder: (context, state) =>  SettingNotificationScreen(),
+          ),
+          GoRoute(
+            path: settingLanguages,
+            builder: (context, state) =>  SettingLanguages(),
+          ),
+          GoRoute(
+            path: settingChangePassword,
+            builder: (context, state) =>  SettingChangePassword(),
           ),
         ],
       ),

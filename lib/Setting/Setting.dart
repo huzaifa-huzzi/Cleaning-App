@@ -5,9 +5,6 @@ import 'package:cleaning_app/Resources/TextString.dart';
 import 'package:cleaning_app/Setting/SettingController.dart';
 import 'package:cleaning_app/Sidebar/Sidebar.dart';
 import 'package:flutter/material.dart';
-
-
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
@@ -81,6 +78,9 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
+  /// --------- Extra Widget --------------///
+
+   // Header
   Widget _buildHeader(
       BuildContext context,
       TextTheme textTheme,
@@ -188,6 +188,7 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
+   // Section Heading
   Widget _buildSectionHeading(
       String title,
       TextTheme textTheme,
@@ -202,7 +203,7 @@ class _SettingScreenState extends State<SettingScreen> {
       ),
     );
   }
-
+    // Group Card
   Widget _buildGroupCard(
       bool isTablet, {
         required List<Widget> children,
@@ -228,6 +229,7 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
+   // Prefrences Card
   Widget _buildPreferencesCard(
       BuildContext context,
       TextTheme textTheme,
@@ -261,7 +263,7 @@ class _SettingScreenState extends State<SettingScreen> {
       ],
     );
   }
-
+ // Security Card
   Widget _buildSecurityCard(
       BuildContext context,
       TextTheme textTheme,
@@ -292,7 +294,7 @@ class _SettingScreenState extends State<SettingScreen> {
       ],
     );
   }
-
+  // Legal Card
   Widget _buildLegalCard(
       BuildContext context,
       TextTheme textTheme,
@@ -325,6 +327,7 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
+   // SettingRow
   Widget _buildSettingRow(
       BuildContext context,
       TextTheme textTheme,
