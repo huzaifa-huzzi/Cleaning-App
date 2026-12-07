@@ -7,6 +7,8 @@ import 'package:get/get.dart';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'dart:io';
+import 'package:permission_handler/permission_handler.dart';
 
 class LanguageItem {
   final String name;
@@ -240,10 +242,6 @@ class SettingController extends GetxController {
   final RxBool isPhotosFilesAllowed = true.obs;
   final RxBool isNotificationsPermissionAllowed = true.obs;
 
-  void onPermissionItemTap(BuildContext context, RxBool permissionState) {
-    permissionState.value = !permissionState.value;
-  }
-
   void onPrivacySecurityTap(BuildContext context) {
     context.push(Routes.settingPrivacySecurity);
   }
@@ -323,5 +321,57 @@ class SettingController extends GetxController {
         );
       },
     );
+  }
+
+
+  Future<Permission> _resolveGalleryPermission() async {
+    if (Platform.isAndroid) {
+      // Android 13+ ke liye Permission.photos aur purane Android ke liye Permission.storage
+      final photosStatus = await Permission.photos.status;
+      if (photosStatus.isGranted || photosStatus.isLimited) {
+        return Permission.photos;
+      }
+      return Permission.photos;
+    }
+    return Permission.photos;
+  }
+
+  Future<void> refreshPermissionStatuses() async {
+    final locationStatus = await Permission.location.status;
+    final cameraStatus = await Permission.camera.status;
+    final galleryPermission = await _resolveGalleryPermission();
+    final galleryStatus = await galleryPermission.status;
+    final notificationStatus = await Permission.notification.status;
+
+    isLocationAllowed.value =
+        locationStatus.isGranted || locationStatus.isLimited;
+    isCameraAllowed.value =
+        cameraStatus.isGranted || cameraStatus.isLimited;
+    isPhotosFilesAllowed.value =
+        galleryStatus.isGranted || galleryStatus.isLimited;
+    isNotificationsPermissionAllowed.value =
+        notificationStatus.isGranted || notificationStatus.isLimited;
+  }
+
+  Future<void> onPermissionItemTap(
+      BuildContext context,
+      Permission permission,
+      RxBool isAllowedRx,
+      ) async {
+    final currentStatus = await permission.status;
+    if (currentStatus.isGranted || currentStatus.isLimited) {
+      await openAppSettings();
+      return;
+    }
+    if (currentStatus.isPermanentlyDenied || currentStatus.isRestricted) {
+      await openAppSettings();
+      return;
+    }
+    final result = await permission.request();
+    isAllowedRx.value = result.isGranted || result.isLimited;
+
+    if (result.isPermanentlyDenied) {
+      await openAppSettings();
+    }
   }
 }

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class SettingAppPermission extends StatefulWidget {
   const SettingAppPermission({super.key});
@@ -17,10 +18,31 @@ class SettingAppPermission extends StatefulWidget {
   State<SettingAppPermission> createState() => _SettingAppPermissionState();
 }
 
-class _SettingAppPermissionState extends State<SettingAppPermission> {
+class _SettingAppPermissionState extends State<SettingAppPermission>
+    with WidgetsBindingObserver {
   final SettingController controller = Get.isRegistered<SettingController>()
       ? Get.find<SettingController>()
       : Get.put(SettingController());
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    controller.refreshPermissionStatuses();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      controller.refreshPermissionStatuses();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,7 +90,7 @@ class _SettingAppPermissionState extends State<SettingAppPermission> {
 
   /// ---------- Extra Widget ------------///
 
-   // Header
+  // Header
   Widget _buildHeader(
       BuildContext context,
       TextTheme textTheme,
@@ -197,7 +219,7 @@ class _SettingAppPermissionState extends State<SettingAppPermission> {
     );
   }
 
-   // Section Heading
+  // Section Heading
   Widget _buildSectionHeading(
       String title,
       TextTheme textTheme,
@@ -213,7 +235,7 @@ class _SettingAppPermissionState extends State<SettingAppPermission> {
     );
   }
 
-   // Permission Card
+  // Permission Card
   Widget _buildPermissionsCard(
       BuildContext context,
       TextTheme textTheme,
@@ -245,10 +267,11 @@ class _SettingAppPermissionState extends State<SettingAppPermission> {
             context: context,
             textTheme: textTheme,
             isTablet: isTablet,
-            svgPath:IconString.locationIcon,
+            svgPath: IconString.locationIcon,
             fallbackIcon: Icons.my_location_rounded,
             title: TextString.permissionLocationTitle,
             subtitle: TextString.permissionLocationSubtitle,
+            permission: Permission.location,
             isAllowedRx: controller.isLocationAllowed,
           ),
           SizedBox(height: isTablet ? 22 : 18),
@@ -260,6 +283,7 @@ class _SettingAppPermissionState extends State<SettingAppPermission> {
             fallbackIcon: Icons.camera_alt_outlined,
             title: TextString.permissionCameraTitle,
             subtitle: TextString.permissionCameraSubtitle,
+            permission: Permission.camera,
             isAllowedRx: controller.isCameraAllowed,
           ),
           SizedBox(height: isTablet ? 22 : 18),
@@ -271,6 +295,7 @@ class _SettingAppPermissionState extends State<SettingAppPermission> {
             fallbackIcon: Icons.photo_library_outlined,
             title: TextString.permissionPhotosFilesTitle,
             subtitle: TextString.permissionPhotosFilesSubtitle,
+            permission: Permission.photos,
             isAllowedRx: controller.isPhotosFilesAllowed,
           ),
           SizedBox(height: isTablet ? 22 : 18),
@@ -278,10 +303,11 @@ class _SettingAppPermissionState extends State<SettingAppPermission> {
             context: context,
             textTheme: textTheme,
             isTablet: isTablet,
-            svgPath:IconString.notification,
+            svgPath: IconString.notification,
             fallbackIcon: Icons.notifications_none_rounded,
             title: TextString.permissionNotificationsTitle,
             subtitle: TextString.permissionNotificationsSubtitle,
+            permission: Permission.notification,
             isAllowedRx: controller.isNotificationsPermissionAllowed,
           ),
         ],
@@ -297,6 +323,7 @@ class _SettingAppPermissionState extends State<SettingAppPermission> {
     required IconData fallbackIcon,
     required String title,
     required String subtitle,
+    required Permission permission,
     required RxBool isAllowedRx,
   }) {
     final double iconSize = isTablet ? 24 : 20;
@@ -306,7 +333,11 @@ class _SettingAppPermissionState extends State<SettingAppPermission> {
 
       return InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => controller.onPermissionItemTap(context, isAllowedRx),
+        onTap: () => controller.onPermissionItemTap(
+          context,
+          permission,
+          isAllowedRx,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -362,6 +393,19 @@ class _SettingAppPermissionState extends State<SettingAppPermission> {
                     ),
                   ),
                 ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: SvgPicture.asset(
+                IconString.arrowRightIcon,
+                width: isTablet ? 24 : 20,
+                height: isTablet ? 24 : 20,
+                colorFilter: const ColorFilter.mode(
+                  AppColors.primaryColor,
+                  BlendMode.srcIn,
+                ),
               ),
             ),
           ],

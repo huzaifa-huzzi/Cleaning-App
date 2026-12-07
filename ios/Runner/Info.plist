@@ -6,6 +6,20 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<dict>
+
+        <!-- Location -->
+        <key>NSLocationWhenInUseUsageDescription</key>
+        <string>We use your location to find nearby jobs and show relevant service features.</string>
+
+        <!-- Camera -->
+        <key>NSCameraUsageDescription</key>
+        <string>We need camera access to capture verification documents and job photos.</string>
+
+        <!-- Photos & Files -->
+        <key>NSPhotoLibraryUsageDescription</key>
+        <string>We need photo library access to select and upload documents and job photos.</string>
+    </dict>
 	<key>CFBundleDisplayName</key>
 	<key>NSCameraUsageDescription</key>
     <string>We need access to your camera so you can take a profile photo.</string>
