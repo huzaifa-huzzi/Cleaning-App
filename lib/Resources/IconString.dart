@@ -50,6 +50,10 @@ class IconString {
   static const String  settingPrivacy = 'Assets/icons/settingPrivacy.svg';
   static const String  settingTerms = 'Assets/icons/settingTerms.svg';
   static const String  arrowRightIcon = 'Assets/icons/arrowRightIcon.svg';
+  static const String  appPermissionIcon = 'Assets/icons/AppPermissionIcon.svg';
+  static const String  privacyPolicyIcon = 'Assets/icons/PrivacyPolicyIcon.svg';
+  static const String  locationIcon = 'Assets/icons/LocationIcon.svg';
+
 
 
 

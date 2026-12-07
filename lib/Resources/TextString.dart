@@ -517,7 +517,9 @@ class TextString {
       'Understand rules, jobs and payments.';
   static const String topicsToReviewTitle = 'Topics to Review';
   static const String tutorialCompletedSuccess =
+
       'Tutorial completed successfully.';
+  // Settings
   static const String topicCleaningStandardsSafety = 'Cleaning Standards & Safety';
   static const String settingsTitle = 'Settings';
   static const String settingsSubtitle = 'Manage app and security settings.';
@@ -552,8 +554,6 @@ class TextString {
   static const String notificationPreferencesTitle = 'Notification Preferences';
   static const String notificationPreferencesSubtitle =
       'Choose your notification preferences.';
-
-  // Job Notifications
   static const String jobNotificationsCategory = 'Job Notifications';
   static const String newJobRequestsTitle = 'New Job Requests';
   static const String newJobRequestsSubtitle =
@@ -601,5 +601,52 @@ class TextString {
       'Please re-enter your new password.';
   static const String passwordMismatchError =
       'New password and confirm password do not match.';
+  static const String privacySecurityTitle = 'Privacy & Security';
+  static const String privacySecurityHeaderSubtitle =
+      'Manage privacy and security.';
+  static const String yourPrivacyMattersTitle = 'Your Privacy Matters';
+
+  static const String privacyPolicyTitle = 'Privacy Policy';
+  static const String privacyPolicySubtitle =
+      'Learn how your information is handled.';
+  static const String appPermissionsTitle = 'App Permissions';
+  static const String appPermissionsSubtitle = 'Manage device access.';
+  static const String privacyPersonalInfoTitle = '1. Personal Information';
+  static const String privacyPersonalInfoDesc =
+      'Your name, phone number and profile details.';
+  static const String privacyVerificationDocsTitle =
+      '2. Verification Documents';
+  static const String privacyVerificationDocsDesc =
+      'Documents submitted to verify your identity and eligibility.';
+  static const String privacyLocationInfoTitle = '3. Location Information';
+  static const String privacyLocationInfoDesc =
+      'Your service area and location when using relevant job features.';
+  static const String privacyBookingPaymentTitle =
+      '4. Booking & Payment Information';
+  static const String privacyBookingPaymentDesc =
+      'Your bookings, earnings and commission records.';
+  static const String privacyInfoSharingTitle = '5. Information Sharing';
+  static const String privacyInfoSharingDesc =
+      'How information is shared to provide platform services.';
+  static const String privacyDataProtectionTitle = '6. Data Protection';
+  static const String privacyDataProtectionDesc =
+      'How we safeguard and retain your information.';
+  static const String appPermissionScreenTitle = 'App Permission';
+  static const String appPermissionScreenSubtitle = 'Manage device access';
+  static const String devicePermissionsTitle = 'Device Permissions';
+  static const String permissionAllowedText = 'Allowed';
+  static const String permissionDeniedText = 'Denied';
+  static const String permissionLocationTitle = 'Location';
+  static const String permissionLocationSubtitle =
+      'Find nearby jobs with location access.';
+  static const String permissionCameraTitle = 'Camera';
+  static const String permissionCameraSubtitle =
+      'Capture documents and job photos.';
+  static const String permissionPhotosFilesTitle = 'Photos & Files';
+  static const String permissionPhotosFilesSubtitle =
+      'Capture documents and job photos.';
+  static const String permissionNotificationsTitle = 'Notifications';
+  static const String permissionNotificationsSubtitle =
+      'Receive job requests and booking updates.';
 
 }

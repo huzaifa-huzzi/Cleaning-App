@@ -235,13 +235,25 @@ class SettingController extends GetxController {
     }
   }
 
+  final RxBool isLocationAllowed = true.obs;
+  final RxBool isCameraAllowed = true.obs;
+  final RxBool isPhotosFilesAllowed = true.obs;
+  final RxBool isNotificationsPermissionAllowed = true.obs;
+
+  void onPermissionItemTap(BuildContext context, RxBool permissionState) {
+    permissionState.value = !permissionState.value;
+  }
 
   void onPrivacySecurityTap(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(TextString.privacySecuritySettingSubtitle),
-      ),
-    );
+    context.push(Routes.settingPrivacySecurity);
+  }
+
+  void onPrivacyPolicyTap(BuildContext context) {
+    context.push(Routes.settingPrivacyPolicy);
+  }
+
+  void onAppPermissionsTap(BuildContext context) {
+    context.push(Routes.settingAppPermission);
   }
 
   void onTermsConditionsTap(BuildContext context) {

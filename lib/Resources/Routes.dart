@@ -30,10 +30,14 @@ import 'package:cleaning_app/Onboarding/OnboardingScreen.dart';
 import 'package:cleaning_app/Profile/ProfileMainScreen.dart';
 import 'package:cleaning_app/Profile/ProfileUpdateScreen.dart';
 import 'package:cleaning_app/Profile/ProfileVerifyNumber.dart';
+import 'package:cleaning_app/Resources/IconString.dart';
 import 'package:cleaning_app/Setting/Setting.dart';
+import 'package:cleaning_app/Setting/SettingAppPermission.dart';
 import 'package:cleaning_app/Setting/SettingChnagePassword.dart';
 import 'package:cleaning_app/Setting/SettingLanguages.dart';
 import 'package:cleaning_app/Setting/SettingNotificationScreen.dart';
+import 'package:cleaning_app/Setting/SettingPrivacy.dart';
+import 'package:cleaning_app/Setting/settingPrivacyPolicy.dart';
 import 'package:cleaning_app/Tutorial/TutorialScreen.dart';
 import 'package:cleaning_app/Tutorial/TutorialWatch.dart';
 import 'package:cleaning_app/VerificationScreen/VerificationResubmitDocument.dart';
@@ -82,6 +86,9 @@ class Routes {
   static const String settingNotification = '/SettingNotification';
   static const String settingLanguages = '/settingLanguages';
   static const String settingChangePassword = '/settingChangePassword';
+  static const String settingPrivacySecurity = '/settingPrivacySecurity';
+  static const String settingPrivacyPolicy = '/settingPrivacyPolicy';
+  static const String settingAppPermission = '/settingAppPermission';
 
 
   static final GoRouter router = GoRouter(
@@ -263,6 +270,18 @@ class Routes {
           GoRoute(
             path: settingChangePassword,
             builder: (context, state) =>  SettingChangePassword(),
+          ),
+          GoRoute(
+            path: settingPrivacySecurity,
+            builder: (context, state) =>  SettingPrivacy(),
+          ),
+          GoRoute(
+            path: Routes.settingPrivacyPolicy,
+            builder: (context, state) =>  SettingPrivacyPolicy(),
+          ),
+          GoRoute(
+            path: Routes.settingAppPermission,
+            builder: (context, state) =>  SettingAppPermission(),
           ),
         ],
       ),
