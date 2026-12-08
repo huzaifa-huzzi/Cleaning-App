@@ -30,7 +30,6 @@ import 'package:cleaning_app/Onboarding/OnboardingScreen.dart';
 import 'package:cleaning_app/Profile/ProfileMainScreen.dart';
 import 'package:cleaning_app/Profile/ProfileUpdateScreen.dart';
 import 'package:cleaning_app/Profile/ProfileVerifyNumber.dart';
-import 'package:cleaning_app/Resources/IconString.dart';
 import 'package:cleaning_app/Setting/Setting.dart';
 import 'package:cleaning_app/Setting/SettingAppPermission.dart';
 import 'package:cleaning_app/Setting/SettingChnagePassword.dart';
