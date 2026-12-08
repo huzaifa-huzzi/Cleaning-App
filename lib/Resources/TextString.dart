@@ -648,5 +648,74 @@ class TextString {
   static const String permissionNotificationsTitle = 'Notifications';
   static const String permissionNotificationsSubtitle =
       'Receive job requests and booking updates.';
+  static const String termsConditionsScreenTitle = 'Terms & Conditions';
+  static const String termsConditionsScreenSubtitle = 'Review platform terms';
+  static const String termsOfServiceTitle = 'Terms of Service';
+  static const String termsAccountRegistrationTitle =
+      '1. Account Registration';
+  static const String termsAccountRegistrationDesc =
+      'You must provide accurate personal information and complete the required verification process before accepting jobs.';
+  static const String termsCleanerResponsibilitiesTitle =
+      '2. Cleaner Responsibilities';
+  static const String termsCleanerResponsibilitiesDesc =
+      'Cleaners must provide professional, punctual and reliable cleaning services while respecting customer requirements.';
+  static const String termsJobRequestsAcceptanceTitle =
+      '3. Job Requests & Acceptance';
+  static const String termsJobRequestsAcceptanceDesc =
+      'Review job details carefully before accepting. Once accepted, you are responsible for completing the booking as agreed.';
+  static const String termsCancellationsNoShowsTitle =
+      '4. Cancellations & No-Shows';
+  static const String termsCancellationsNoShowsDesc =
+      'Follow the platform\'s cancellation policy. Avoid last-minute cancellations and failing to attend accepted bookings.';
+  static const String termsPlatformCommissionTitle =
+      '5. Platform Commission (10%)';
+  static const String termsPlatformCommissionDesc =
+      'The platform charges a 10% commission on eligible completed jobs. Cleaners are responsible for paying outstanding commission.';
+  static const String termsPaymentsEarningsTitle = '6. Payments & Earnings';
+  static const String termsPaymentsEarningsDesc =
+      'Follow the platform\'s payment procedures for cash and online bookings. Confirm customer payments accurately.';
+  static const String termsCustomerSafetyPrivacyTitle =
+      '7. Customer Safety & Privacy';
+  static const String termsCustomerSafetyPrivacyDesc =
+      'Respect customer privacy, property and personal safety. Do not share customer information without authorization.';
+  static const String termsWarningsSuspensionTitle =
+      '8. Warnings & Account Suspension';
+  static const String termsWarningsSuspensionDesc =
+      'Violations of platform rules may result in warnings, temporary restrictions or account suspension.';
+  static const String termsComplaintsDisputesTitle =
+      '9. Complaints & Disputes';
+  static const String termsComplaintsDisputesDesc =
+      'Customer complaints and booking disputes will be reviewed according to platform policies.';
+  static const String termsAccountTerminationTitle =
+      '10. Account Termination';
+  static const String termsAccountTerminationDesc =
+      'The platform may restrict or terminate accounts for serious or repeated violations of its terms.';
+  static const String deleteAccountScreenTitle = 'Delete Account';
+  static const String deleteAccountScreenSubtitle = 'Request Account deletion';
+  static const String deleteYourAccountHeading = 'Delete Your Account?';
+  static const String beforeYouContinueTitle = 'Before you continue';
+  static const String deleteWarningAcceptJobs =
+      'You will no longer be able to accept jobs.';
+  static const String deleteWarningProfileRemoved =
+      'Your profile will be removed from the active cleaner marketplace.';
+  static const String deleteWarningCommissionBookings =
+      'Outstanding commission, payments and active bookings may need to be resolved first.';
+  static const String deleteWarningLegalRecords =
+      'Some records may be retained where legally required.';
+  static const String whyAreYouLeavingTitle = 'Why are you leaving?';
+  static const String writeHereHintText = 'Write here';
+  static const String continueToDeleteAccountButton =
+      'Continue to Delete Account';
+  static const String keepAccountButton = 'Keep Account';
+  static const String confirmAccountDeletionTitle =
+      'Confirm Account Deletion';
+  static const String confirmAccountDeletionSubtitle =
+      'To protect your account, verify your registered phone number before submitting the request.';
+  static const String verificationCodeLabel = 'Verification Code';
+  static const String verificationCodeHint =
+      'Enter the OTP sent to your phone';
+  static const String confirmDeletionRequestButton =
+      'Confirm Deletion Request';
+  static const String goBackButton = 'Go Back';
 
 }

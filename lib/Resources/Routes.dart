@@ -34,9 +34,11 @@ import 'package:cleaning_app/Resources/IconString.dart';
 import 'package:cleaning_app/Setting/Setting.dart';
 import 'package:cleaning_app/Setting/SettingAppPermission.dart';
 import 'package:cleaning_app/Setting/SettingChnagePassword.dart';
+import 'package:cleaning_app/Setting/SettingDelete.dart';
 import 'package:cleaning_app/Setting/SettingLanguages.dart';
 import 'package:cleaning_app/Setting/SettingNotificationScreen.dart';
 import 'package:cleaning_app/Setting/SettingPrivacy.dart';
+import 'package:cleaning_app/Setting/SettingTermsAndCondition.dart';
 import 'package:cleaning_app/Setting/settingPrivacyPolicy.dart';
 import 'package:cleaning_app/Tutorial/TutorialScreen.dart';
 import 'package:cleaning_app/Tutorial/TutorialWatch.dart';
@@ -89,6 +91,8 @@ class Routes {
   static const String settingPrivacySecurity = '/settingPrivacySecurity';
   static const String settingPrivacyPolicy = '/settingPrivacyPolicy';
   static const String settingAppPermission = '/settingAppPermission';
+  static const String settingTermsAndCondition = '/settingTermsAndCondition';
+  static const String settingDelete = '/settingDelete';
 
 
   static final GoRouter router = GoRouter(
@@ -282,6 +286,14 @@ class Routes {
           GoRoute(
             path: Routes.settingAppPermission,
             builder: (context, state) =>  SettingAppPermission(),
+          ),
+          GoRoute(
+            path: Routes.settingTermsAndCondition,
+            builder: (context, state) =>  SettingTermsAndCondition(),
+          ),
+          GoRoute(
+            path: Routes.settingDelete,
+            builder: (context, state) =>  SettingDelete(),
           ),
         ],
       ),
