@@ -179,6 +179,7 @@ class _SidebarState extends State<Sidebar> {
                 title: TextString.menuHelpSupport,
                 onTap: () {
                   Navigator.pop(context);
+                  context.go(Routes.help);
                 },
               ),
 

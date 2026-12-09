@@ -22,6 +22,8 @@ import 'package:cleaning_app/Earning/EarningScreen.dart';
 import 'package:cleaning_app/Earning/EarningSelectPayment.dart';
 import 'package:cleaning_app/Earning/EarningUnpaidScreen.dart';
 import 'package:cleaning_app/Earning/EarningViewAll.dart';
+import 'package:cleaning_app/Help/HelpJobScreen.dart';
+import 'package:cleaning_app/Help/HelpScreen.dart';
 import 'package:cleaning_app/HomeScreen/BrowseJobScreen.dart';
 import 'package:cleaning_app/HomeScreen/HomeChatScreen.dart';
 import 'package:cleaning_app/HomeScreen/HomeJobDetailScreen.dart';
@@ -92,6 +94,8 @@ class Routes {
   static const String settingAppPermission = '/settingAppPermission';
   static const String settingTermsAndCondition = '/settingTermsAndCondition';
   static const String settingDelete = '/settingDelete';
+  static const String help = '/helpScreen';
+  static const String helpJob = '/helpJob';
 
 
   static final GoRouter router = GoRouter(
@@ -293,6 +297,15 @@ class Routes {
           GoRoute(
             path: Routes.settingDelete,
             builder: (context, state) =>  SettingDelete(),
+          ),
+          // help
+          GoRoute(
+            path: Routes.help,
+            builder: (context, state) =>  HelpScreen(),
+          ),
+          GoRoute(
+            path: Routes.helpJob,
+            builder: (context, state) =>  HelpJobScreen(),
           ),
         ],
       ),

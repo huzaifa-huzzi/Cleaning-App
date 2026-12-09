@@ -718,4 +718,54 @@ class TextString {
       'Confirm Deletion Request';
   static const String goBackButton = 'Go Back';
 
+  // Help and Support
+  static const String helpHeaderTitle = 'Help and Support';
+  static const String helpHeaderSubtitle = 'Find answers or get help with your account.';
+
+  static const String helpTopicsTitle = 'Help Topics';
+  static const String jobsBookingsTitle = 'Jobs & Bookings';
+  static const String jobsBookingsSubtitle = 'Job requests, bookings and cancellations';
+
+  static const String paymentCommissionTitle = 'Payment and Commission';
+  static const String paymentCommissionSubtitle = 'Earnings, payments and outstanding dues';
+
+  static const String accountVerificationTitle = 'Account & Verification';
+  static const String accountVerificationSubtitle = 'Profile and document issues';
+
+  static const String appTechnicalTitle = 'App & Technical Issues';
+  static const String appTechnicalSubtitle = 'App access and troubleshooting';
+
+  static const String needMoreHelpTitle = 'Need more help?';
+  static const String contactSupportTitle = 'Contact Support';
+  static const String contactSupportSubtitle = 'Get assistance from our support team.';
+  static const String mySupportRequestsTitle = 'My Support Requests';
+  static const String mySupportRequestsSubtitle = 'Track your submitted issues.';
+  static const String helpJobHeaderTitle = 'Jobs and Booking';
+  static const String helpJobHeaderSubtitle = 'Job requests, bookings and cancellations';
+  static const String helpJobSectionTitle = 'Jobs & Bookings';
+
+  static const String faqFindJobsQ = 'How can I find available jobs?';
+  static const String faqFindJobsA =
+      'Open the Home or Bookings section to view new job requests available in your area and preferred categories.';
+
+  static const String faqAcceptJobQ = 'How can I accept a job?';
+  static const String faqAcceptJobA =
+      'Tap on a job request to review the details, timing, and location, then tap Accept to confirm your booking.';
+
+  static const String faqMultipleJobsQ = 'Can I accept multiple jobs at once?';
+  static const String faqMultipleJobsA =
+      'Yes, as long as their scheduled times and travel windows do not overlap.';
+
+  static const String faqCancelBookingQ = 'Can I cancel an accepted booking?';
+  static const String faqCancelBookingA =
+      'Yes, you can cancel from the booking details screen before starting, though frequent or late cancellations may affect your account.';
+
+  static const String faqCustomerAddressQ = "When can I see the customer's full address?";
+  static const String faqCustomerAddressA =
+      'The full address is shared once a booking is confirmed so you can navigate directly to the location.';
+
+  static const String faqContactCustomerQ = 'How can I contact a customer?';
+  static const String faqContactCustomerA =
+      'Once a booking is active, use the in-app chat or call option inside the booking details screen.';
+
 }
