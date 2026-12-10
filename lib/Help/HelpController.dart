@@ -10,12 +10,38 @@ class HelpController extends GetxController {
   final RxInt currentNavIndex = 3.obs;
 
   final RxInt expandedFaqIndex = (-1).obs;
+  final RxInt expandedPaymentFaqIndex = (-1).obs;
 
   void toggleFaq(int index) {
     if (expandedFaqIndex.value == index) {
       expandedFaqIndex.value = -1;
     } else {
       expandedFaqIndex.value = index;
+    }
+  }
+  void togglePaymentFaq(int index) {
+    if (expandedPaymentFaqIndex.value == index) {
+      expandedPaymentFaqIndex.value = -1;
+    } else {
+      expandedPaymentFaqIndex.value = index;
+    }
+  }
+  final RxInt expandedAccountFaqIndex = (-1).obs;
+
+  void toggleAccountFaq(int index) {
+    if (expandedAccountFaqIndex.value == index) {
+      expandedAccountFaqIndex.value = -1;
+    } else {
+      expandedAccountFaqIndex.value = index;
+    }
+  }
+  final RxInt expandedAppFaqIndex = (-1).obs;
+
+  void toggleAppFaq(int index) {
+    if (expandedAppFaqIndex.value == index) {
+      expandedAppFaqIndex.value = -1;
+    } else {
+      expandedAppFaqIndex.value = index;
     }
   }
 
@@ -27,16 +53,16 @@ class HelpController extends GetxController {
     context.push(Routes.helpJob);
   }
 
-  void onPaymentAndCommissionTap() {
-    Get.toNamed('/payment-commission-help');
+  void onPaymentAndCommissionTap(BuildContext context) {
+    context.push(Routes.helpPayment);
   }
 
-  void onAccountAndVerificationTap() {
-    Get.toNamed('/account-verification-help');
+  void onAccountAndVerificationTap(BuildContext context) {
+    context.push(Routes.helpAccount);
   }
 
-  void onAppAndTechnicalTap() {
-    Get.toNamed('/app-technical-help');
+  void onAppAndTechnicalTap(BuildContext context) {
+    context.push(Routes.helpApp);
   }
 
   void onContactSupportTap() {

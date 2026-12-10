@@ -743,29 +743,105 @@ class TextString {
   static const String helpJobHeaderTitle = 'Jobs and Booking';
   static const String helpJobHeaderSubtitle = 'Job requests, bookings and cancellations';
   static const String helpJobSectionTitle = 'Jobs & Bookings';
-
   static const String faqFindJobsQ = 'How can I find available jobs?';
   static const String faqFindJobsA =
       'Open the Home or Bookings section to view new job requests available in your area and preferred categories.';
-
   static const String faqAcceptJobQ = 'How can I accept a job?';
   static const String faqAcceptJobA =
       'Tap on a job request to review the details, timing, and location, then tap Accept to confirm your booking.';
-
   static const String faqMultipleJobsQ = 'Can I accept multiple jobs at once?';
   static const String faqMultipleJobsA =
       'Yes, as long as their scheduled times and travel windows do not overlap.';
-
   static const String faqCancelBookingQ = 'Can I cancel an accepted booking?';
   static const String faqCancelBookingA =
       'Yes, you can cancel from the booking details screen before starting, though frequent or late cancellations may affect your account.';
-
   static const String faqCustomerAddressQ = "When can I see the customer's full address?";
   static const String faqCustomerAddressA =
       'The full address is shared once a booking is confirmed so you can navigate directly to the location.';
-
   static const String faqContactCustomerQ = 'How can I contact a customer?';
   static const String faqContactCustomerA =
       'Once a booking is active, use the in-app chat or call option inside the booking details screen.';
+  static const String helpPaymentHeaderTitle = 'Payment and Commission';
+  static const String helpPaymentHeaderSubtitle =
+      'Earnings, payments and outstanding dues';
+  static const String helpPaymentSectionTitle = 'Payments & Commission';
+  static const String faqCommissionCalcQ =
+      'How is the platform commission calculated?';
+  static const String faqCommissionCalcA =
+      'Platform commission is calculated as a set percentage of the completed job total based on your service category and agreement.';
+  static const String faqEarnFromJobQ = 'How much will I earn from a job?';
+  static const String faqEarnFromJobA =
+      'Your net earning is the job amount minus the applicable platform commission and any agreed adjustments.';
+  static const String faqReceivePaymentQ =
+      'When will I receive payment for a job?';
+  static const String faqReceivePaymentA =
+      'Payouts are processed on your scheduled payout cycle after job completion and verification.';
+  static const String faqSeeEarningsQ = 'Where can I see my earnings?';
+  static const String faqSeeEarningsA =
+      'You can view your completed job earnings, payout history, and summary inside the Earnings section.';
+  static const String faqUnpaidCommissionQ =
+      'Where can I check unpaid commission?';
+  static const String faqUnpaidCommissionA =
+      'Any pending or unpaid commission balance is displayed in your Earnings or payment dues summary.';
+  static const String faqPayOutstandingQ =
+      'How can I pay outstanding commission?';
+  static const String faqPayOutstandingA =
+      'Open the dues or payment option in your Earnings/account area and complete the settlement using your available payment method.';
+  static const String helpAccountHeaderTitle = 'Account and Verification';
+  static const String helpAccountHeaderSubtitle =
+      'Profile and Document issues';
+  static const String helpAccountSectionTitle = 'Account & Verification';
+  static const String faqPersonalInfoQ =
+      'How can I update my personal information?';
+  static const String faqPersonalInfoA =
+      'Go to the Profile section to update your personal details, contact information, and preferences.';
+  static const String faqVerificationStatusQ =
+      'How can I check my verification status?';
+  static const String faqVerificationStatusA =
+      'Open the Verification section to view the current approval or review status of your account and documents.';
+  static const String faqAccountUnderReviewQ =
+      'Why is my account still under review?';
+  static const String faqAccountUnderReviewA =
+      'Our team reviews submitted details and documents to ensure account safety and accuracy. Review times can vary depending on verification load.';
+  static const String faqAccountSeeEarningsQ =
+      'Where can I see my earnings?';
+  static const String faqAccountSeeEarningsA =
+      'You can view your completed job earnings and payment history inside the Earnings section.';
+  static const String faqAccountDocRejectedQ =
+      'What if my document is rejected?';
+  static const String faqAccountDocRejectedA =
+      'Check the rejection feedback, upload a clear and valid document copy, and submit it again for verification.';
+  static const String faqWorkWhileReviewQ =
+      'Can I work while my documents are under review?';
+  static const String faqWorkWhileReviewA =
+      'Access to certain jobs or payouts may be limited until required verification steps are approved.';
+  static const String helpAppHeaderTitle = 'App and Technical Issues';
+  static const String helpAppHeaderSubtitle = 'App access and troubleshooting';
+  static const String helpAppSectionTitle = 'App & Technical Issues';
+
+  static const String faqAppNotOpeningQ = 'Why is the app not opening?';
+  static const String faqAppNotOpeningA =
+      'Check your internet connection, force-close and reopen the app, or update to the latest version from your app store.';
+
+  static const String faqNoNotificationsQ =
+      'Why am I not receiving job notifications?';
+  static const String faqNoNotificationsA =
+      'Ensure notifications are enabled in your device settings and app permissions, and check that Do Not Disturb or battery restrictions are not blocking alerts.';
+
+  static const String faqLocationNotWorkingQ = 'Why is my location not working?';
+  static const String faqLocationNotWorkingA =
+      'Turn on GPS/Location services and grant location permission to the app so nearby jobs and navigation work accurately.';
+
+  static const String faqCantUploadDocQ = "Why can't I upload a document?";
+  static const String faqCantUploadDocA =
+      'Verify that the file format and size are supported, check storage or camera permissions, and ensure you have a stable connection.';
+
+  static const String faqAppRunningSlowlyQ = 'Why is the app running slowly?';
+  static const String faqAppRunningSlowlyA =
+      'Close background apps, check your network speed, or clear cached temporary data if performance feels sluggish.';
+
+  static const String faqAppCrashesQ = 'What should I do if the app crashes?';
+  static const String faqAppCrashesA =
+      'Restart the app, check for available app updates, and if the crash continues, reach out to support with what you were doing when it happened.';
 
 }

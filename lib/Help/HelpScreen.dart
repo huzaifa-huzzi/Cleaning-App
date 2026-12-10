@@ -245,7 +245,7 @@ class _HelpScreenState extends State<HelpScreen> {
           title: TextString.paymentCommissionTitle,
           subtitle: TextString.paymentCommissionSubtitle,
           isTablet: isTablet,
-          onTap: controller.onPaymentAndCommissionTap,
+          onTap: () => controller.onPaymentAndCommissionTap(context),
         ),
         _buildTileDivider(),
         _buildTileItem(
@@ -254,7 +254,7 @@ class _HelpScreenState extends State<HelpScreen> {
           title: TextString.accountVerificationTitle,
           subtitle: TextString.accountVerificationSubtitle,
           isTablet: isTablet,
-          onTap: controller.onAccountAndVerificationTap,
+          onTap:() => controller.onAccountAndVerificationTap(context),
         ),
         _buildTileDivider(),
         _buildTileItem(
@@ -263,7 +263,7 @@ class _HelpScreenState extends State<HelpScreen> {
           title: TextString.appTechnicalTitle,
           subtitle: TextString.appTechnicalSubtitle,
           isTablet: isTablet,
-          onTap: controller.onAppAndTechnicalTap,
+          onTap:() => controller.onAppAndTechnicalTap(context),
         ),
       ],
     );

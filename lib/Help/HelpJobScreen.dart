@@ -5,9 +5,6 @@ import 'package:cleaning_app/Resources/ImageString.dart';
 import 'package:cleaning_app/Resources/TextString.dart';
 import 'package:cleaning_app/Sidebar/Sidebar.dart';
 import 'package:flutter/material.dart';
-
-
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 
@@ -106,6 +103,9 @@ class _HelpJobScreenState extends State<HelpJobScreen> {
     );
   }
 
+  /// ------- Extra Widget------------///
+
+   // Build Header
   Widget _buildHeader(
       BuildContext context,
       TextTheme textTheme,
@@ -224,13 +224,13 @@ class _HelpJobScreenState extends State<HelpJobScreen> {
     );
   }
 
+   // Faq outer Card
   Widget _buildFaqOuterCard(TextTheme textTheme, bool isTablet) {
     return Container(
       padding: EdgeInsets.all(isTablet ? 18 : 12),
       decoration: BoxDecoration(
-        color: AppColors.whiteColor,
+        color: AppColors.containerBackground,
         borderRadius: BorderRadius.circular(isTablet ? 20 : 16),
-        border: Border.all(color: AppColors.containerBackground),
         boxShadow: [
           BoxShadow(
             color: AppColors.blackColor.withValues(alpha: 0.03),
@@ -263,6 +263,7 @@ class _HelpJobScreenState extends State<HelpJobScreen> {
     );
   }
 
+   // Faq Tile
   Widget _buildFaqTile({
     required TextTheme textTheme,
     required _FaqItem item,
@@ -272,14 +273,10 @@ class _HelpJobScreenState extends State<HelpJobScreen> {
   }) {
     return Container(
       decoration: BoxDecoration(
-        color: isExpanded
-            ? AppColors.containerBackground.withValues(alpha: 0.65)
-            : AppColors.whiteColor,
+        color: AppColors.whiteColor,
         borderRadius: BorderRadius.circular(isTablet ? 14 : 10),
         border: Border.all(
-          color: isExpanded
-              ? AppColors.primaryColor.withValues(alpha: 0.35)
-              : AppColors.containerBackground,
+          color: AppColors.containerBackground,
         ),
       ),
       child: Column(
