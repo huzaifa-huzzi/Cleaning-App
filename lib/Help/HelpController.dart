@@ -132,11 +132,9 @@ class HelpController extends GetxController {
     context.push(Routes.helpSupportRequest);
   }
 
-  // Contact Support state
   final TextEditingController subjectController = TextEditingController();
   final TextEditingController descriptionController = TextEditingController();
 
-  // Contact Support form & image_picker state
   final ImagePicker _imagePicker = ImagePicker();
   final RxString selectedIssueCategory = ''.obs;
   final Rxn<XFile> pickedScreenshot = Rxn<XFile>();
