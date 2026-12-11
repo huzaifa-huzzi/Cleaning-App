@@ -24,9 +24,12 @@ import 'package:cleaning_app/Earning/EarningUnpaidScreen.dart';
 import 'package:cleaning_app/Earning/EarningViewAll.dart';
 import 'package:cleaning_app/Help/HelpAccount.dart';
 import 'package:cleaning_app/Help/HelpApp.dart';
+import 'package:cleaning_app/Help/HelpContactSupport.dart';
 import 'package:cleaning_app/Help/HelpJobScreen.dart';
 import 'package:cleaning_app/Help/HelpPayment.dart';
 import 'package:cleaning_app/Help/HelpScreen.dart';
+import 'package:cleaning_app/Help/HelpSupportRequest.dart';
+import 'package:cleaning_app/Help/HelpViewRequest.dart';
 import 'package:cleaning_app/HomeScreen/BrowseJobScreen.dart';
 import 'package:cleaning_app/HomeScreen/HomeChatScreen.dart';
 import 'package:cleaning_app/HomeScreen/HomeJobDetailScreen.dart';
@@ -102,6 +105,9 @@ class Routes {
   static const String helpPayment = '/helpPayment';
   static const String helpAccount = '/helpAccount';
   static const String helpApp = '/helpApp';
+  static const String helpContact = '/helpContact';
+  static const String helpSupportRequest = '/helpSupportRequest';
+  static const String helpViewRequest = '/helpViewRequest';
 
 
   static final GoRouter router = GoRouter(
@@ -324,6 +330,18 @@ class Routes {
           GoRoute(
             path: Routes.helpApp,
             builder: (context, state) =>  HelpApp(),
+          ),
+          GoRoute(
+            path: Routes.helpContact,
+            builder: (context, state) =>  HelpContactSupport(),
+          ),
+          GoRoute(
+            path: Routes.helpSupportRequest,
+            builder: (context, state) =>  HelpSupportRequest(),
+          ),
+          GoRoute(
+            path: Routes.helpViewRequest,
+            builder: (context, state) =>  HelpViewRequest(),
           ),
         ],
       ),

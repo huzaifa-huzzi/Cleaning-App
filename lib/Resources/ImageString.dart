@@ -29,4 +29,7 @@ class ImageString {
   // Update Profile
   static const String updateProfile = 'Assets/Image/Profile/UpdateProfilePic.png';
   static const String profilePhone = 'Assets/Image/Profile/ProfilePhone.png';
+
+  // Help and Support
+  static const String helpContact = 'Assets/Image/Help/HelpContact.png';
 }

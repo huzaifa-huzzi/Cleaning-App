@@ -174,7 +174,7 @@ class _HelpScreenState extends State<HelpScreen> {
         const SizedBox(height: 24),
         _buildSectionTitle(textTheme, TextString.needMoreHelpTitle, isTablet),
         const SizedBox(height: 12),
-        _buildMoreHelpGroup(textTheme, isTablet),
+        _buildMoreHelpGroup(textTheme, isTablet,context),
       ],
     );
   }
@@ -201,7 +201,7 @@ class _HelpScreenState extends State<HelpScreen> {
             children: [
               _buildSectionTitle(textTheme, TextString.needMoreHelpTitle, isTablet),
               const SizedBox(height: 12),
-              _buildMoreHelpGroup(textTheme, isTablet),
+              _buildMoreHelpGroup(textTheme, isTablet,context),
             ],
           ),
         ),
@@ -270,7 +270,7 @@ class _HelpScreenState extends State<HelpScreen> {
   }
 
    // More Help Group
-  Widget _buildMoreHelpGroup(TextTheme textTheme, bool isTablet) {
+  Widget _buildMoreHelpGroup(TextTheme textTheme, bool isTablet,BuildContext context) {
     return _buildCardContainer(
       isTablet: isTablet,
       children: [
@@ -280,7 +280,7 @@ class _HelpScreenState extends State<HelpScreen> {
           title: TextString.contactSupportTitle,
           subtitle: TextString.contactSupportSubtitle,
           isTablet: isTablet,
-          onTap: controller.onContactSupportTap,
+          onTap:() =>  controller.onContactSupportTap(context),
         ),
         _buildTileDivider(),
         _buildTileItem(
@@ -289,7 +289,7 @@ class _HelpScreenState extends State<HelpScreen> {
           title: TextString.mySupportRequestsTitle,
           subtitle: TextString.mySupportRequestsSubtitle,
           isTablet: isTablet,
-          onTap: controller.onMySupportRequestsTap,
+          onTap:() => controller.onMySupportRequestsTap(context),
         ),
       ],
     );

@@ -822,26 +822,57 @@ class TextString {
   static const String faqAppNotOpeningQ = 'Why is the app not opening?';
   static const String faqAppNotOpeningA =
       'Check your internet connection, force-close and reopen the app, or update to the latest version from your app store.';
-
   static const String faqNoNotificationsQ =
       'Why am I not receiving job notifications?';
   static const String faqNoNotificationsA =
       'Ensure notifications are enabled in your device settings and app permissions, and check that Do Not Disturb or battery restrictions are not blocking alerts.';
-
   static const String faqLocationNotWorkingQ = 'Why is my location not working?';
   static const String faqLocationNotWorkingA =
       'Turn on GPS/Location services and grant location permission to the app so nearby jobs and navigation work accurately.';
-
   static const String faqCantUploadDocQ = "Why can't I upload a document?";
   static const String faqCantUploadDocA =
       'Verify that the file format and size are supported, check storage or camera permissions, and ensure you have a stable connection.';
-
   static const String faqAppRunningSlowlyQ = 'Why is the app running slowly?';
   static const String faqAppRunningSlowlyA =
       'Close background apps, check your network speed, or clear cached temporary data if performance feels sluggish.';
-
   static const String faqAppCrashesQ = 'What should I do if the app crashes?';
   static const String faqAppCrashesA =
       'Restart the app, check for available app updates, and if the crash continues, reach out to support with what you were doing when it happened.';
+  static const String helpContactHeaderTitle = 'Contact and Support';
+  static const String helpContactHeaderSubtitle =
+      'Get assistance from our support team';
+  static const String contactTellUsIssueTitle = 'Tell us your issue';
+  static const String contactTellUsIssueSubtitle =
+      'Submit your question or problem and our team will assist you.';
+  static const String contactIssueCategoryLabel = 'Issue Category';
+  static const String contactIssueCategoryHint = 'Select a category';
+  static const String contactSubjectLabel = 'Subject';
+  static const String contactSubjectHint = 'Enter issue subject';
+  static const String contactDescriptionLabel = 'Description';
+  static const String contactDescriptionHint = 'Explain your issue...';
+  static const String contactAttachmentLabel = 'Attachment (Optional)';
+  static const String contactUploadScreenshotText = 'Upload Screen Shot';
+  static const String contactSubmitButtonText = 'Submit Request';
+  static const String helpSupportHeaderTitle = 'My Support Request';
+  static const String helpSupportHeaderSubtitle = 'Track your submitted issues';
+  static const String helpSupportSectionTitle = 'Your Requests';
+  static const String supportFilterAll = 'All';
+  static const String supportFilterPending = 'Pending';
+  static const String supportFilterResolved = 'Resolved';
+  static const String supportStatusInProgress = 'In Progress';
+  static const String supportStatusResolved = 'Resolved';
+  static const String supportViewRequestButton = 'View Request';
+  static const String supportEmptyRequestsMessage = 'No support requests found.';
+  static const String helpViewRequestHeaderTitle = 'Request Detail';
+  static const String helpViewRequestHeaderSubtitle =
+      'Track your submitted issues';
+  static const String requestDetailsSectionTitle = 'Support Request Details';
+  static const String requestSubmittedOnPrefix = 'Submitted on ';
+  static const String requestSubjectLabel = 'Subject';
+  static const String requestIssueCategoryLabel = 'Issue Category';
+  static const String requestExplanationLabel = 'Explanation';
+  static const String requestAttachmentLabel = 'Attachment';
+  static const String supportResponseSectionTitle = 'Support Response';
+  static const String supportTeamSenderTitle = 'Support Team';
 
 }
