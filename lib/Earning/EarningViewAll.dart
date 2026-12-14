@@ -59,44 +59,60 @@ class _EarningViewAllState extends State<EarningViewAll> {
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          Row(
-                            children: [
-                              IconButton(
-                                icon: Icon(
-                                  Icons.arrow_back,
-                                  color: AppColors.whiteColor,
-                                  size: isTablet ? 28 : 24,
+                          // Left side: Back button + Title/Subtitle (Expanded so right icons never clip)
+                          Expanded(
+                            child: Row(
+                              children: [
+                                IconButton(
+                                  icon: Icon(
+                                    Icons.arrow_back,
+                                    color: AppColors.whiteColor,
+                                    size: isTablet ? 28 : 24,
+                                  ),
+                                  onPressed: () => Navigator.pop(context),
+                                  padding: EdgeInsets.zero,
+                                  constraints: const BoxConstraints(),
                                 ),
-                                onPressed: () => Navigator.pop(context),
-                                padding: EdgeInsets.zero,
-                                constraints: const BoxConstraints(),
-                              ),
-                              const SizedBox(width: 12),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    TextString.yourEarningsTitle,
-                                    style: textTheme.headlineLarge?.copyWith(
-                                      color: AppColors.whiteColor,
-                                      fontSize: isTablet ? 22 : 18,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        TextString.yourEarningsTitle,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: textTheme.headlineLarge?.copyWith(
+                                          color: AppColors.whiteColor,
+                                          fontSize: isTablet ? 22 : 18,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        TextString.yourEarningsSubtitle,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: textTheme.titleSmall?.copyWith(
+                                          color: AppColors.whiteColor
+                                              .withValues(alpha: 0.8),
+                                          fontSize: isTablet ? 14 : 12,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    TextString.yourEarningsSubtitle,
-                                    style: textTheme.titleSmall?.copyWith(
-                                      color: AppColors.whiteColor.withValues(alpha: 0.8),
-                                      fontSize: isTablet ? 14 : 12,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
+                                ),
+                              ],
+                            ),
                           ),
+                          const SizedBox(width: 8),
+
+                          // Right side: Notification + Menu icon
                           Row(
+                            mainAxisSize: MainAxisSize.min,
                             children: [
                               Stack(
                                 children: [
